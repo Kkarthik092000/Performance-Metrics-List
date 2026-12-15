@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Review - Dec 3-13 2025 vs Dec 2-13 2026 (YoY) - II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F3EC;
+    --panel:#FFFFFF;
+    --ink:#1C2530;
+    --ink-soft:#5B6472;
+    --line:#E4DFD3;
+    --navy:#28425A;
+    --navy-deep:#17242F;
+    --teal:#2E8B76;
+    --teal-soft:#E4F2ED;
+    --coral:#B84B32;
+    --coral-soft:#F7E7E1;
+    --gold:#C79A2E;
+    --gold-soft:#FBF2DC;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,37,48,.04), 0 8px 24px -12px rgba(28,37,48,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+
+  /* ===== TEAM TABS ===== */
+  .team-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 16px;}
+  .team-tabs button{
+    font:600 13px 'Inter',sans-serif; padding:8px 14px; border-radius:100px; cursor:pointer;
+    background:var(--panel); color:var(--ink-soft); border:1px solid var(--line); transition:.15s;
+  }
+  .team-tabs button:hover{border-color:var(--navy); color:var(--navy);}
+  .team-tabs button[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .movers-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;}
+  .movers-h{font-size:.95rem; margin:0 0 8px;}
+  .movers-h span{font:500 12px 'Inter',sans-serif; color:var(--ink-soft);}
+  @media (max-width:760px){ .movers-grid{grid-template-columns:1fr;} }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,236,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:17px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--coral); flex:none;}
+  .navlinks{display:flex; gap:4px; flex-wrap:wrap;}
+  .navlinks a{
+    font-size:13px; font-weight:600; padding:8px 13px; border-radius:100px; text-decoration:none;
+    color:var(--ink-soft); transition:.15s;
+  }
+  .navlinks a:hover{background:var(--navy); color:#fff;}
+
+  /* ===== HERO ===== */
+  .hero{max-width:1180px; margin:0 auto; padding:64px 24px 40px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--coral);
+    background:var(--coral-soft); padding:6px 12px; border-radius:100px; margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(32px,5vw,54px); font-weight:600; max-width:820px; line-height:1.06;}
+  .hero h1 em{font-style:normal; color:var(--navy); border-bottom:3px solid var(--gold);}
+  .hero p.lede{max-width:640px; color:var(--ink-soft); font-size:17px; margin-top:18px;}
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-top:40px;
+  }
+  .stat{background:var(--panel); padding:22px 20px;}
+  .stat .k{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft);}
+  .stat .v{font-family:'Fraunces',serif; font-size:30px; font-weight:600; margin-top:6px;}
+  .stat .d{font-size:13px; font-weight:600; margin-top:4px; display:inline-flex; align-items:center; gap:4px;}
+  .up{color:var(--teal);} .down{color:var(--coral);}
+
+  /* ===== SECTIONS ===== */
+  section{max-width:1180px; margin:0 auto; padding:60px 24px;}
+  section + section{border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:28px;}
+  .section-head .tag{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--navy); text-transform:uppercase; letter-spacing:.1em;}
+  .section-head h2{font-size:clamp(24px,3.4vw,34px); font-weight:600; margin-top:6px;}
+  .section-sub{color:var(--ink-soft); max-width:680px; font-size:15px;}
+
+  /* ===== TABLE ===== */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); min-width:0;}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:13.5px;}
+  .market-table{min-width:0;}
+  .market-table table{min-width:0; table-layout:fixed;}
+  .market-table td.label{white-space:normal; word-break:break-word; line-height:1.35;}
+  .market-table th:first-child, .market-table td:first-child{width:44%;}
+  thead th{
+    background:var(--navy-deep); color:#F4EFE3; text-align:left; padding:12px 14px;
+    font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    position:sticky; top:0;
+  }
+  thead th.num, td.num{text-align:right;}
+  tbody td{padding:11px 14px; border-bottom:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:13px;}
+  tbody td.label{font-family:'Inter',sans-serif; font-weight:600; color:var(--ink);}
+  tbody tr:nth-child(even){background:#FBFAF6;}
+  tbody tr:hover{background:var(--gold-soft);}
+  tbody tr.total td{background:var(--navy); color:#fff; font-weight:700;}
+  .delta-pill{display:inline-block; padding:2px 8px; border-radius:100px; font-size:11.5px; font-weight:600;}
+  .delta-pill.up{background:var(--teal-soft); color:var(--teal);}
+  .delta-pill.down{background:var(--coral-soft); color:var(--coral);}
+  .delta-pill.flat{background:var(--gold-soft); color:var(--gold);}
+
+  /* ===== KPI DUMBBELL CARDS ===== */
+  .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin-top:28px;}
+  .kpi-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow);}
+  .kpi-card .name{font-size:12.5px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em;}
+  .kpi-card svg{width:100%; height:46px; margin-top:10px; display:block;}
+  .kpi-card .foot{display:flex; justify-content:space-between; align-items:baseline; margin-top:6px;}
+  .kpi-card .foot .val{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-soft);}
+  .kpi-card .foot .delta{font-size:13px; font-weight:700;}
+
+  /* ===== CHART GRID ===== */
+  .chart-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:32px; min-width:0;}
+  .chart-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); min-width:0;}
+  .chart-card h4{font-size:14.5px; font-weight:700; margin-bottom:2px;}
+  .chart-card .cap{font-size:12.5px; color:var(--ink-soft); margin-bottom:14px;}
+  .chart-holder{width:100%;}
+  .chart-holder svg{width:100%; height:auto; display:block; overflow:visible;}
+  .chart-legend{display:flex; gap:16px; margin-bottom:10px; flex-wrap:wrap;}
+  .chart-legend span{font-size:12px; font-weight:600; color:var(--ink-soft); display:inline-flex; align-items:center;}
+  .chart-legend .sw{width:10px; height:10px; border-radius:3px; display:inline-block; margin-right:6px;}
+  @media(max-width:820px){.chart-grid{grid-template-columns:1fr;} .stat-strip{grid-template-columns:repeat(2,1fr);}}
+
+  /* ===== ANALYSIS ===== */
+  .analysis{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:var(--radius); padding:22px 24px; margin-top:28px; box-shadow:var(--shadow);}
+  .analysis h4{font-size:15px; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .analysis h4 .tick{width:7px;height:7px;border-radius:50%;background:var(--gold); flex:none;}
+  .analysis ul{margin:0; padding-left:18px;}
+  .analysis li{margin-bottom:7px; font-size:14.5px; color:#2c3742;}
+  .analysis li b{color:var(--ink);}
+  .analysis li .up{font-weight:700;} .analysis li .down{font-weight:700;}
+
+  /* ===== CLUSTER CARDS ===== */
+  .cluster-block{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); margin-top:20px; overflow:hidden; box-shadow:var(--shadow);}
+  .cluster-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:16px 22px; background:linear-gradient(90deg,var(--navy-deep),var(--navy)); color:#F4EFE3;
+  }
+  .cluster-head h3{font-size:19px; font-weight:600; color:#fff;}
+  .cluster-head .rev-badge{font-family:'IBM Plex Mono',monospace; font-size:13px; background:rgba(255,255,255,.12); padding:5px 12px; border-radius:100px;}
+  .cluster-body{padding:20px 22px 22px; display:grid; grid-template-columns:1.15fr 1fr; gap:24px;}
+  @media(max-width:900px){.cluster-body{grid-template-columns:1fr;}}
+  .mini-metric-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+  .mini-metric{border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#FBFAF6;}
+  .mini-metric .lbl{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:700;}
+  .mini-metric .pair{display:flex; align-items:baseline; gap:6px; margin-top:4px; font-family:'IBM Plex Mono',monospace;}
+  .mini-metric .pair .a{font-size:13px; color:var(--ink-soft);}
+  .mini-metric .pair .arrow{color:var(--ink-soft); font-size:12px;}
+  .mini-metric .pair .b{font-size:14.5px; font-weight:700;}
+  .cluster-analysis ul{margin:0; padding-left:18px;}
+  .cluster-analysis li{font-size:13.8px; margin-bottom:7px; color:#2c3742;}
+
+  /* ===== DATE-WISE TRENDS ===== */
+  .trend-controls{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:24px; margin-bottom:8px;}
+  .trend-controls label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); font-weight:700; margin-right:8px;}
+  .trend-controls select{
+    font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600; color:var(--ink);
+    padding:9px 14px; border-radius:100px; border:1px solid var(--line); background:var(--panel);
+    box-shadow:var(--shadow); cursor:pointer;
+  }
+  .trend-summary{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px;}
+  .trend-summary .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow);}
+  .trend-summary .card .k{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);}
+  .trend-summary .card .v{font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin-top:4px;}
+  @media(max-width:820px){.trend-summary{grid-template-columns:1fr;}}
+
+  /* ===== INSIGHTS / FOOTER ===== */
+  .insight-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:26px;}
+  .insight-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border-top:4px solid var(--gold);}
+  .insight-card.warn{border-top-color:var(--coral);}
+  .insight-card.good{border-top-color:var(--teal);}
+  .insight-card .num{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--navy);}
+  .insight-card p{font-size:13.8px; color:var(--ink-soft); margin-top:8px;}
+  footer{max-width:1180px; margin:0 auto; padding:40px 24px 60px; color:var(--ink-soft); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>Performance Review · Metric-II</div>
+    <div class="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#table1">Overall Metrics</a>
+      <a href="#table2">Region / Dept</a>
+      <a href="#table3">Cluster Sub-Breakdown</a>
+      <a href="#market">Market Analysis</a>
+      <a href="#trends">Date‑wise Trends</a>
+      <a href="#insights">Insights</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="eyebrow">Dec 3 - Dec 13, 2025 → Dec 2 - Dec 13, 2026 · Year-over-Year · 9 working days each</div>
+  <h1>Revenue grows <b>11.96%</b> year over year on the same <b>9 working days</b>, <em>as higher unit volume offsets weaker conversion and lower AOV</em>.</h1>  <p class="lede">Revenue rose <b>₹33.39L → ₹37.38L (+12.0%)</b> and units grew <b>13.61%</b>. Campaigns, leads and pitches all increased, but <b>conversion and P to C fell</b>. Headcount rose <b>15.89%</b> while revenue per BOE fell <b>3.39%</b>. North led regional revenue growth; South remained the largest contributor.</p>
+  <div class="stat-strip"><div class="stat"><div class="k">Total Revenue</div><div class="v">₹37.38L</div><div class="d up">▲ 11.96% YoY</div></div><div class="stat"><div class="k">Total Leads</div><div class="v">13,309</div><div class="d up">▲ 25.34% YoY</div></div><div class="stat"><div class="k">Conversion Rate</div><div class="v">5.27%</div><div class="d down">▼ 0.54 pp</div></div><div class="stat"><div class="k">Pitch → Close</div><div class="v">10.05%</div><div class="d down">▼ 1.25 pp</div></div></div>
+</header>
+
+<!-- ================= TABLE 1 ================= -->
+<section id="table1">
+  <div class="section-head">
+    <div>
+      <div class="tag">Table 1</div>
+      <h2>Overall Performance Metrics</h2>
+    </div>
+    <div class="section-sub">All 16 headline metrics, Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026, with per‑metric movement.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="num">Dec 3 – Dec 13, 2025</th>
+          <th class="num">Dec 2 – Dec 13, 2026</th>
+          <th class="num">Change</th>
+        </tr>
+      </thead>
+      <tbody id="t1-body"></tbody>
+    </table>
+  </div>
+
+  <div class="analysis" style="margin-top:24px;">
+    <h4><span class="tick"></span>Metric-by-metric analysis - Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026</h4>
+    <ul id="t1-analysis"></ul>
+  </div>
+
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h4>Funnel Volume: Campaigns → Leads → Pitches</h4>
+      <div class="cap">Absolute counts, Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026</div>
+      <div id="chartFunnel" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Rate Metrics: Conversion vs Pitch‑to‑Close</h4>
+      <div class="cap">Conversion and P to C both fell, Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026</div>
+      <div id="chartRates" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Revenue &amp; Productivity</h4>
+      <div class="cap">Indexed to Dec 3 – Dec 13, 2025 = 100, so both lines are comparable on one scale</div>
+      <div id="chartRevProd" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Daily Cadence</h4>
+      <div class="cap">Campaigns, leads &amp; pitches executed per working day</div>
+      <div id="chartDaily" class="chart-holder"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABLE 2 : REGION/DEPT ================= -->
+<section id="table2">
+  <div class="section-head">
+    <div>
+      <div class="tag">Table 2</div>
+      <h2>Region / Department Performance</h2>
+    </div>
+    <div class="section-sub">Six regions/departments, each compared on revenue, funnel volume, AOV, units, conversion, leads‑per‑campaign, pitch‑to‑close and headcount.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;">Region / Department</th>
+          <th class="num" colspan="6" style="text-align:center;">Dec 3 – Dec 13, 2025</th>
+          <th class="num" colspan="6" style="text-align:center;">Dec 2 – Dec 13, 2026</th>
+        </tr>
+        <tr>
+          <th class="num">Revenue</th><th class="num">Leads</th><th class="num">Campaigns</th><th class="num">Pitches</th><th class="num">Headcount</th><th class="num">Productivity</th>
+          <th class="num">Revenue</th><th class="num">Leads</th><th class="num">Campaigns</th><th class="num">Pitches</th><th class="num">Headcount</th><th class="num">Productivity</th>
+        </tr>
+      </thead>
+      <tbody id="t2-body-vol"></tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px;">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;">Region / Department</th>
+          <th class="num" colspan="5" style="text-align:center;">Dec 3 – Dec 13, 2025 Ratios</th>
+          <th class="num" colspan="5" style="text-align:center;">Dec 2 – Dec 13, 2026 Ratios</th>
+        </tr>
+        <tr>
+          <th class="num">AOV</th><th class="num">Units</th><th class="num">Conv.</th><th class="num">LPC</th><th class="num">P2C</th>
+          <th class="num">AOV</th><th class="num">Units</th><th class="num">Conv.</th><th class="num">LPC</th><th class="num">P2C</th>
+        </tr>
+      </thead>
+      <tbody id="t2-body-ratio"></tbody>
+    </table>
+  </div>
+
+  <div class="chart-grid" style="margin-top:32px;">
+    <div class="chart-card">
+      <h4>Revenue by Region</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026, ₹</div>
+      <div id="chartClusterRevenue" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Leads by Region</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026</div>
+      <div id="chartClusterLeads" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Conversion Rate by Region</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026, %</div>
+      <div id="chartClusterConv" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Pitch‑to‑Close by Region</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026, %</div>
+      <div id="chartClusterP2C" class="chart-holder"></div>
+    </div>
+  </div>
+
+  <div id="cluster-blocks"></div>
+</section>
+
+<!-- ================= TABLE 3 : SUB-CLUSTER (SOUTH) ================= -->
+<section id="table3">
+  <div class="section-head">
+    <div>
+      <div class="tag">Table 3</div>
+      <h2>Cluster Sub-Breakdown - South Cluster</h2>
+    </div>
+    <div class="section-sub">South Cluster splits into FightClub, PackHouse and South Core, compared across both periods. The single Grand Total includes all three sub-clusters. South Core has no 2026 row. No other region has supplied sub-cluster detail.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;">Region</th>
+          <th rowspan="2" style="vertical-align:bottom;">Sub-Cluster</th>
+          <th class="num" colspan="6" style="text-align:center;">Dec 3 – Dec 13, 2025</th>
+          <th class="num" colspan="6" style="text-align:center;">Dec 2 – Dec 13, 2026</th>
+        </tr>
+        <tr>
+          <th class="num">Revenue</th><th class="num">Leads</th><th class="num">Campaigns</th><th class="num">Pitches</th><th class="num">Headcount</th><th class="num">Productivity</th>
+          <th class="num">Revenue</th><th class="num">Leads</th><th class="num">Campaigns</th><th class="num">Pitches</th><th class="num">Headcount</th><th class="num">Productivity</th>
+        </tr>
+      </thead>
+      <tbody id="t3-body-vol"></tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px;">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;">Region</th>
+          <th rowspan="2" style="vertical-align:bottom;">Sub-Cluster</th>
+          <th class="num" colspan="5" style="text-align:center;">Dec 3 – Dec 13, 2025 Ratios</th>
+          <th class="num" colspan="5" style="text-align:center;">Dec 2 – Dec 13, 2026 Ratios</th>
+        </tr>
+        <tr>
+          <th class="num">AOV</th><th class="num">Units</th><th class="num">Conv.</th><th class="num">LPC</th><th class="num">P2C</th>
+          <th class="num">AOV</th><th class="num">Units</th><th class="num">Conv.</th><th class="num">LPC</th><th class="num">P2C</th>
+        </tr>
+      </thead>
+      <tbody id="t3-body-ratio"></tbody>
+    </table>
+  </div>
+
+  <div class="section-head" style="margin-top:32px;">
+    <div>
+      <h3 style="margin:0; font-size:1.05rem;">Analysis</h3>
+    </div>
+  </div>
+  <ul id="t3-analysis"></ul>
+</section>
+
+<!-- ================= MARKET ANALYSIS : OVERALL ================= -->
+<section id="market">
+  <div class="section-head">
+    <div>
+      <div class="tag">Market Analysis · 1 of 2</div>
+      <h2>Revenue On Markets - Overall</h2>
+    </div>
+    <div class="section-sub">Every college/institution ("market") that generated revenue in Dec 3 – Dec 13, 2025 and/or Dec 2 – Dec 13, 2026 - matched by name to show repeat growth, new entrants, and drop‑offs.</div>
+  </div>
+
+  <div class="stat-strip"><div class="stat"><div class="k">Active Colleges</div><div class="v">197 → 254</div><div class="d up">+28.93% YoY</div></div><div class="stat"><div class="k">Repeat Colleges Revenue</div><div class="v">₹5.64L</div><div class="d down">-17.42% YoY (34 colleges)</div></div><div class="stat"><div class="k">New in Dec 2 – Dec 13, 2026</div><div class="v">220 colleges</div><div class="d up">₹31.74L · 84.91% of Dec 2026 revenue</div></div><div class="stat"><div class="k">Dropped from Dec 3 – Dec 13, 2025</div><div class="v">163 colleges</div><div class="d down">₹26.56L not repeated</div></div></div><div class="chart-grid" style="margin-top:32px;">
+    <div class="chart-card">
+      <h4>Revenue Composition: Repeat vs New vs Dropped</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026 - how Dec 2 – Dec 13, 2026's total was built and Dec 3 – Dec 13, 2025's total was lost</div>
+      <div id="chartMarketComposition" class="chart-holder"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Active College Count</h4>
+      <div class="cap">Distinct colleges generating revenue, Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026</div>
+      <div id="chartMarketCount" class="chart-holder"></div>
+    </div>
+  </div>
+
+  <div class="analysis" style="margin-top:24px;">
+    <h4><span class="tick"></span>Analysis - Market (Overall)</h4>
+    <ul id="market-analysis"></ul>
+  </div>
+
+  <div class="chart-grid" style="margin-top:32px; grid-template-columns:1fr 1fr;">
+    <div class="chart-card">
+      <h4>Top 15 Colleges by Revenue - Dec 3 – Dec 13, 2025</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="market-top-june"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4>Top 15 Colleges by Revenue - Dec 2 – Dec 13, 2026</h4>
+      <div class="cap">Dec 2 – Dec 13, 2026</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="market-top-july"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid" style="margin-top:20px; grid-template-columns:1fr 1fr;">
+    <div class="chart-card">
+      <h4>Top 15 Gainers</h4>
+      <div class="cap">Colleges active in both periods, ranked by revenue increase</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Dec 3–Dec 13 Rev</th><th class="num">Dec 2–Dec 13 Rev</th><th class="num">Δ Revenue</th></tr></thead>
+          <tbody id="market-gainers"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4>Top 15 Decliners</h4>
+      <div class="cap">Colleges active in both periods, ranked by revenue decrease</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Dec 3–Dec 13 Rev</th><th class="num">Dec 2–Dec 13 Rev</th><th class="num">Δ Revenue</th></tr></thead>
+          <tbody id="market-decliners"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid" style="margin-top:20px; grid-template-columns:1fr 1fr;">
+    <div class="chart-card">
+      <h4>Top 15 New Entrants</h4>
+      <div class="cap">Colleges with no Dec 3 – Dec 13, 2025 revenue, ranked by Dec 2 – Dec 13, 2026 revenue</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="market-new"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4>Top 15 Dropped</h4>
+      <div class="cap">Colleges with Dec 3 – Dec 13, 2025 revenue and no Dec 2 – Dec 13, 2026 revenue, ranked by Dec 3 – Dec 13, 2025 revenue</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="market-dropped"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARKET ANALYSIS : BY CLUSTER ================= -->
+<section id="market-cluster">
+  <div class="section-head">
+    <div>
+      <div class="tag">Market Analysis · 2 of 2</div>
+      <h2>Revenue On Markets - By Cluster</h2>
+    </div>
+    <div class="section-sub">Same college‑level revenue data, broken out per region. Pick a region to see its top colleges in Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026.</div>
+  </div>
+
+  <div class="trend-controls">
+    <div><label>Cluster</label>
+      <select id="mcSelect"></select>
+    </div>
+  </div>
+
+  <div class="trend-summary" id="mcSummary"></div>
+
+  <div class="chart-grid" style="margin-top:24px; grid-template-columns:1fr 1fr;">
+    <div class="chart-card">
+      <h4 id="mcJuneTitle">Top Colleges - Dec 3 – Dec 13, 2025</h4>
+      <div class="cap">Dec 3 – Dec 13, 2025</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="mc-june-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4 id="mcJulyTitle">Top Colleges - Dec 2 – Dec 13, 2026</h4>
+      <div class="cap">Dec 2 – Dec 13, 2026</div>
+      <div class="table-wrap market-table" style="box-shadow:none; border:none;">
+        <table>
+          <thead><tr><th>College</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="mc-july-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DATE-WISE TRENDS ================= -->
+<section id="trends">
+  <div class="section-head">
+    <div>
+      <div class="tag">Date‑wise Trends</div>
+      <h2>Day‑by‑Day Comparison</h2>
+    </div>
+    <div class="section-sub">Daily supplied rows for <b>Dec 3 – Dec 13, 2025 (11 calendar days)</b> and <b>Dec 2 – Dec 13, 2026 (12 calendar days)</b>, each with <b>9 working days</b> as supplied. Day 1 aligns period starts, not weekdays. Missing rows remain gaps. Daily figures are preserved where they differ from the summary tables.</div>
+  </div>
+
+  <div class="trend-controls">
+    <div><label>Metric</label>
+      <select id="trendMetric">
+        <option value="3">Revenue</option>
+        <option value="0">Leads</option>
+        <option value="1">Campaigns</option>
+        <option value="2">Sales (Units)</option>
+        <option value="4">Pitches</option>
+      </select>
+    </div>
+    <div><label>Scope</label>
+      <select id="trendScope"></select>
+    </div>
+  </div>
+
+  <div class="trend-summary" id="trendSummary"></div>
+
+  <div class="chart-grid" style="margin-top:20px; grid-template-columns:1fr;">
+    <div class="chart-card">
+      <h4 id="trendChartTitle">Revenue - Company‑wide</h4>
+      <div class="cap" id="trendChartCap">Daily totals for the updated periods.</div>
+      <div id="chartTrend" class="chart-holder"></div>
+    </div>
+  </div>
+
+  <div class="analysis" style="margin-top:24px;">
+    <h4><span class="tick"></span>Reading the daily pattern</h4><ul><li><b>Coverage:</b> Law Cluster is shown under Law + New Businesses. In 2026, WCC is grouped under Nagpur at region level, with no separate WCC daily rows. Missing daily rows are not treated as zeros.</li><li><b>Source labels:</b> Some summary and market tab headers still say Dec 2–6, 2026. The report uses Dec 2–13, 2026, as shown by the supplied daily dates and matching revenue and units. The original headers were not changed.</li><li><b>2025, Overall:</b> campaigns: daily 2,036 vs summary 2,034.</li><li><b>2025, South Cluster:</b> campaigns: daily 800 vs summary 798.</li><li><b>2026, Overall:</b> campaigns: daily 2,709 vs summary 2,710; pitches: daily 6,945 vs summary 6,973.</li><li><b>2026, Law + New Businesses:</b> pitches: daily 1,228 vs summary 1,231.</li><li><b>2026, Nagpur Cluster:</b> pitches: daily 1,032 vs summary 1,030.</li><li><b>2026, North Cluster:</b> pitches: daily 1,080 vs summary 1,083.</li><li><b>2026, South Cluster:</b> campaigns: daily 1,007 vs summary 1,008; pitches: daily 2,464 vs summary 2,488.</li></ul>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section id="insights">
+  <div class="section-head">
+    <div>
+      <div class="tag">Insights</div>
+      <h2>Key Takeaways</h2>
+    </div>
+    <div class="section-sub">The headline story reading all tables - including the market and daily trend data - together.</div>
+  </div>
+
+  <div class="insight-grid"><div class="insight-card good"><div class="num">Revenue +11.96%</div><p><b>Revenue grew on the same nine working days.</b> Revenue per day: <b>₹370,956 → ₹415,333 (+12.0%)</b>.</p></div><div class="insight-card good"><div class="num">Units +13.61%</div><p><b>More units offset lower value per unit.</b> Units: <b>617 → 701 (+13.6%)</b>; AOV: <b>₹5,411 → ₹5,332 (–1.5%)</b>.</p></div><div class="insight-card warn"><div class="num">Conversion –0.54 pp</div><p><b>Rates fell despite stronger volumes.</b> <b>Conversion</b>: <b>5.81% → 5.27% (–0.54 pp)</b>; <b>P to C</b>: <b>11.30% → 10.05% (–1.25 pp)</b>.</p></div><div class="insight-card good"><div class="num">North led growth</div><p><b>Revenue</b>: <b>₹364,000 → ₹813,000 (+123.4%)</b>; <b>Units</b>: <b>65 → 144 (+121.5%)</b>.</p></div><div class="insight-card good"><div class="num">South led revenue</div><p><b>Revenue</b>: <b>₹1,130,100 → ₹1,378,000 (+21.9%)</b>; <b>Units</b>: <b>220 → 251 (+14.1%)</b>.</p></div><div class="insight-card warn"><div class="num">Productivity fell</div><p><b>Productivity</b>: <b>₹31,202 → ₹30,145 (–3.4%)</b>; <b>Head Count</b>: <b>107 → 124 (+15.9%)</b>.</p></div><div class="insight-card good"><div class="num">More active colleges</div><p><b>197 → 254 (+28.9%)</b> exact names with revenue.</p></div><div class="insight-card warn"><div class="num">Daily source differences</div><p>Both periods reconcile for revenue, units and leads. The date-wise section lists the small campaign and pitch differences.</p></div></div>
+</section>
+
+<footer>
+  <span>Performance Review Report · Generated for internal analysis</span>
+  <span>Source: Overall, Region/Department, Cluster, Market &amp; Date‑wise tables, Dec 3 – Dec 13, 2025 vs Dec 2 – Dec 13, 2026 (Year‑over‑Year)</span>
+</footer>
+
+<script>
+const NAVY = "#28425A", TEAL = "#2E8B76", CORAL = "#B84B32", GOLD = "#C79A2E", INK="#1C2530";
+
+/* ============ Dependency-free inline SVG chart engine (no external CDN) ============ */
+function legendHtml(series){
+  return `<div class="chart-legend">${series.map(s=>`<span><span class="sw" style="background:${s.color}"></span>${s.name}</span>`).join('')}</div>`;
+}
+function niceMax(v){
+  if(v<=0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v/p;
+  const step = n<=1?1:n<=2?2:n<=5?5:10;
+  return step*p;
+}
+function barChartSvg(labels, series, opts={}){
+  const width=600, height=250;
+  const margin={top:22,right:14,bottom:34,left:52};
+  const innerW=width-margin.left-margin.right, innerH=height-margin.top-margin.bottom;
+  const allVals=series.flatMap(s=>s.data);
+  const maxVal=niceMax(Math.max(...allVals)*1.12);
+  const groupW=innerW/labels.length;
+  const barPad=groupW*0.16;
+  const barW=(groupW-barPad*2)/series.length;
+  const yScale=v=> margin.top+innerH-(v/maxVal*innerH);
+  const steps=4;
+  let gridlines='', gridlabels='';
+  for(let i=0;i<=steps;i++){
+    const v=maxVal/steps*i;
+    const y=yScale(v);
+    gridlines+=`<line x1="${margin.left}" y1="${y.toFixed(1)}" x2="${width-margin.right}" y2="${y.toFixed(1)}" stroke="#EEEAE0" stroke-width="1"/>`;
+    gridlabels+=`<text x="${margin.left-8}" y="${(y+3).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#9AA2AC" font-family="'IBM Plex Mono',monospace">${opts.axisFmt?opts.axisFmt(v):Math.round(v)}</text>`;
+  }
+  let bars='', catlabels='';
+  labels.forEach((lab,i)=>{
+    const gx=margin.left+i*groupW;
+    catlabels+=`<text x="${(gx+groupW/2).toFixed(1)}" y="${height-margin.bottom+18}" font-size="10.5" text-anchor="middle" fill="#5B6472" font-family="Inter,sans-serif" font-weight="600">${lab}</text>`;
+    series.forEach((s,si)=>{
+      const val=s.data[i];
+      const x=gx+barPad+si*barW;
+      const y=yScale(val);
+      const h=(margin.top+innerH)-y;
+      bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(barW-4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${s.color}"/>`;
+      bars+=`<text x="${(x+(barW-4)/2).toFixed(1)}" y="${(y-6).toFixed(1)}" font-size="8.6" text-anchor="middle" fill="${s.color}" font-family="'IBM Plex Mono',monospace" font-weight="600">${opts.valFmt?opts.valFmt(val):val}</text>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${gridlines}${gridlabels}${bars}${catlabels}</svg>`;
+}
+function lineChartSvg(labels, series, opts={}){
+  const width=600, height=250;
+  const margin={top:22,right:18,bottom:34,left:52};
+  const innerW=width-margin.left-margin.right, innerH=height-margin.top-margin.bottom;
+  const allVals=series.flatMap(s=>s.data);
+  const maxVal=niceMax(Math.max(...allVals)*1.15);
+  const minVal=0;
+  const xStep = labels.length>1 ? innerW/(labels.length-1) : innerW;
+  const yScale=v=> margin.top+innerH-((v-minVal)/(maxVal-minVal)*innerH);
+  const xScale=i=> margin.left+i*xStep;
+  const steps=4;
+  let gridlines='', gridlabels='';
+  for(let i=0;i<=steps;i++){
+    const v=minVal+(maxVal-minVal)/steps*i;
+    const y=yScale(v);
+    gridlines+=`<line x1="${margin.left}" y1="${y.toFixed(1)}" x2="${width-margin.right}" y2="${y.toFixed(1)}" stroke="#EEEAE0" stroke-width="1"/>`;
+    gridlabels+=`<text x="${margin.left-8}" y="${(y+3).toFixed(1)}" font-size="9.5" text-anchor="end" fill="#9AA2AC" font-family="'IBM Plex Mono',monospace">${opts.axisFmt?opts.axisFmt(v):Math.round(v)}</text>`;
+  }
+  let catlabels='';
+  labels.forEach((lab,i)=>{
+    catlabels+=`<text x="${xScale(i).toFixed(1)}" y="${height-margin.bottom+18}" font-size="9.5" text-anchor="middle" fill="#5B6472" font-family="Inter,sans-serif" font-weight="600">${lab}</text>`;
+  });
+  let paths='', points='';
+  series.forEach(s=>{
+    let d='';
+    s.data.forEach((v,i)=>{
+      const x=xScale(i), y=yScale(v);
+      d += (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1)+' ';
+    });
+    paths+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5"/>`;
+    s.data.forEach((v,i)=>{
+      const x=xScale(i), y=yScale(v);
+      points+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${s.color}"/>`;
+      points+=`<text x="${x.toFixed(1)}" y="${(y-9).toFixed(1)}" font-size="8.6" text-anchor="middle" fill="${s.color}" font-family="'IBM Plex Mono',monospace" font-weight="600">${opts.valFmt?opts.valFmt(v):v}</text>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${gridlines}${gridlabels}${paths}${points}${catlabels}</svg>`;
+}
+/* Dense line chart for daily trends: no per-point value labels, thinned x-axis labels */
+function denseLineChartSvg(labels, series, opts={}){
+  const width=1160, height=300;
+  const margin={top:22,right:18,bottom:34,left:64};
+  const innerW=width-margin.left-margin.right, innerH=height-margin.top-margin.bottom;
+  const allVals=series.flatMap(s=>s.data).filter(v=>v!==null);
+  const maxVal=niceMax(Math.max(...allVals,1)*1.15);
+  const minVal=0;
+  const xStep = labels.length>1 ? innerW/(labels.length-1) : innerW;
+  const yScale=v=> margin.top+innerH-((v-minVal)/(maxVal-minVal)*innerH);
+  const xScale=i=> margin.left+i*xStep;
+  const steps=5;
+  let gridlines='', gridlabels='';
+  for(let i=0;i<=steps;i++){
+    const v=minVal+(maxVal-minVal)/steps*i;
+    const y=yScale(v);
+    gridlines+=`<line x1="${margin.left}" y1="${y.toFixed(1)}" x2="${width-margin.right}" y2="${y.toFixed(1)}" stroke="#EEEAE0" stroke-width="1"/>`;
+    gridlabels+=`<text x="${margin.left-10}" y="${(y+3).toFixed(1)}" font-size="10" text-anchor="end" fill="#9AA2AC" font-family="'IBM Plex Mono',monospace">${opts.axisFmt?opts.axisFmt(v):Math.round(v)}</text>`;
+  }
+  let catlabels='';
+  const labelEvery = Math.ceil(labels.length/10);
+  labels.forEach((lab,i)=>{
+    if(i%labelEvery!==0 && i!==labels.length-1) return;
+    catlabels+=`<text x="${xScale(i).toFixed(1)}" y="${height-margin.bottom+20}" font-size="10" text-anchor="middle" fill="#5B6472" font-family="Inter,sans-serif" font-weight="600">${lab}</text>`;
+    catlabels+=`<line x1="${xScale(i).toFixed(1)}" y1="${(margin.top+innerH).toFixed(1)}" x2="${xScale(i).toFixed(1)}" y2="${(margin.top+innerH+4).toFixed(1)}" stroke="#9AA2AC" stroke-width="1"/>`;
+  });
+  let paths='', points='';
+  series.forEach(s=>{
+    let d='', connected=false;
+    s.data.forEach((v,i)=>{
+      if(v===null){connected=false;return;}
+      const x=xScale(i), y=yScale(v);
+      d += (connected?'L':'M')+x.toFixed(1)+','+y.toFixed(1)+' '; connected=true;
+    });
+    paths+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25"/>`;
+    s.data.forEach((v,i)=>{
+      if(v===null)return;
+      const x=xScale(i), y=yScale(v);
+      points+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${s.color}"><title>${labels[i]}: ${opts.valFmt?opts.valFmt(v):v}</title></circle>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${gridlines}${gridlabels}${paths}${points}${catlabels}</svg>`;
+}
+function renderChart(id, series, kind, labels, opts={}){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const svg = kind==='line' ? lineChartSvg(labels, series, opts) : kind==='dense' ? denseLineChartSvg(labels, series, opts) : barChartSvg(labels, series, opts);
+  el.innerHTML = legendHtml(series) + svg;
+}
+
+function fmtNum(n, d=0){ return Number(n).toLocaleString('en-IN', {maximumFractionDigits:d, minimumFractionDigits:d}); }
+function fmtCur(n){ return '₹' + fmtNum(n); }
+function pctDelta(a,b){ return ((b-a)/a*100); }
+
+const t1 = [{"name": "Total Revenue", "v25": 3338600, "v26": 3738000, "type": "cur"}, {"name": "Average Order Value (AOV)", "v25": 5411.0210696920585, "v26": 5332.382310984308, "type": "cur2"}, {"name": "Total Units", "v25": 617, "v26": 701, "type": "num"}, {"name": "Conversion Rate", "v25": 5.81088717272556, "v26": 5.267112480276505, "type": "pct"}, {"name": "Total Campaigns", "v25": 2034, "v26": 2710, "type": "num"}, {"name": "Total Leads", "v25": 10618, "v26": 13309, "type": "num"}, {"name": "Leads Per Campaign (LPC)", "v25": 5.220255653883973, "v26": 4.911070110701107, "type": "dec"}, {"name": "Pitches", "v25": 5460, "v26": 6973, "type": "num"}, {"name": "P to C", "v25": 11.300366300366301, "v26": 10.053061809837946, "type": "pct"}, {"name": "Working Days", "v25": 9, "v26": 9, "type": "num"}, {"name": "Campaigns Per Day", "v25": 226, "v26": 301.1111111111111, "type": "num"}, {"name": "Leads Per Day", "v25": 1179.7777777777778, "v26": 1478.7777777777778, "type": "num"}, {"name": "Pitches Per Day", "v25": 606.6666666666666, "v26": 774.7777777777778, "type": "num"}, {"name": "Revenue Per Day", "v25": 370955.5555555555, "v26": 415333.3333333333, "type": "cur"}, {"name": "Head Count", "v25": 107, "v26": 124, "type": "num"}, {"name": "Productivity (Revenue Per Boe)", "v25": 31201.869158878504, "v26": 30145.16129032258, "type": "cur"}];
+function fmtByType(v, type){
+  if(type==='cur') return fmtCur(v);
+  if(type==='cur2') return '₹'+fmtNum(v,2);
+  if(type==='pct') return v.toFixed(2)+'%';
+  if(type==='dec') return v.toFixed(2);
+  return fmtNum(v);
+}
+
+const t1Body = document.getElementById('t1-body');
+t1.forEach(m=>{
+  const delta = pctDelta(m.v25, m.v26);
+  const isFlat = Math.abs(delta) < 0.01;
+  const dirClass = isFlat ? 'flat' : (delta>0 ? 'up':'down');
+  const arrow = isFlat ? '→' : (delta>0?'▲':'▼');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="label">${m.name}</td>
+    <td class="num">${fmtByType(m.v25,m.type)}</td>
+    <td class="num">${fmtByType(m.v26,m.type)}</td>
+    <td class="num"><span class="delta-pill ${dirClass}">${arrow} ${Math.abs(delta).toFixed(1)}%</span></td>`;
+  t1Body.appendChild(tr);
+});
+
+/* ---- KPI dumbbell cards ---- */
+const kpiSet = ['Total Revenue','Total Leads','Total Campaigns','Pitches','Conversion Rate','P to C','Leads Per Campaign (LPC)','Head Count','Productivity (Revenue Per Boe)'];
+const kpiGrid = document.getElementById('kpi-grid');
+kpiSet.forEach(name=>{
+  const m = t1.find(x=>x.name===name);
+  const delta = pctDelta(m.v25,m.v26);
+  const dir = delta>=0?'up':'down';
+  const min = Math.min(m.v25,m.v26), max = Math.max(m.v25,m.v26);
+  const range = max-min || 1;
+  const pad = range*0.35;
+  const lo = min-pad, hi = max+pad;
+  const x = v => 10 + (v-lo)/(hi-lo)*280;
+  const x25 = x(m.v25), x26 = x(m.v26);
+  const color26 = dir==='up' ? TEAL : CORAL;
+  const card = document.createElement('div');
+  card.className='kpi-card';
+  card.innerHTML = `
+    <div class="name">${name}</div>
+    <svg viewBox="0 0 300 46">
+      <line x1="10" y1="23" x2="290" y2="23" stroke="#E4DFD3" stroke-width="2"/>
+      <line x1="${x25}" y1="23" x2="${x26}" y2="23" stroke="${color26}" stroke-width="3" opacity="0.55"/>
+      <circle cx="${x25}" cy="23" r="6" fill="#fff" stroke="${NAVY}" stroke-width="2.5"/>
+      <circle cx="${x26}" cy="23" r="6.5" fill="${color26}"/>
+    </svg>
+    <div class="foot">
+      <span class="val">${fmtByType(m.v25,m.type)} → ${fmtByType(m.v26,m.type)}</span>
+      <span class="delta" style="color:${color26}">${dir==='up'?'▲':'▼'} ${Math.abs(delta).toFixed(1)}%</span>
+    </div>`;
+  kpiGrid.appendChild(card);
+});
+
+/* ---- Table 1 written analysis ---- */
+const t1AnalysisPoints = ["<b>Total Revenue</b>: <b>₹3,338,600 → ₹3,738,000 (+11.96%)</b>.", "<b>Average Order Value (AOV)</b>: <b>₹5,411.02 → ₹5,332.38 (–1.45%)</b>.", "<b>Total Units</b>: <b>617 → 701 (+13.61%)</b>.", "<b>Conversion Rate</b>: <b>5.81% → 5.27% (–0.54 pp)</b>.", "<b>Total Campaigns</b>: <b>2,034 → 2,710 (+33.24%)</b>.", "<b>Total Leads</b>: <b>10,618 → 13,309 (+25.34%)</b>.", "<b>Leads Per Campaign (LPC)</b>: <b>5.22 → 4.91 (–5.92%)</b>.", "<b>Pitches</b>: <b>5,460 → 6,973 (+27.71%)</b>.", "<b>P to C</b>: <b>11.30% → 10.05% (–1.25 pp)</b>.", "<b>Working Days</b>: <b>9 → 9 (0.00%)</b>. Per-day figures use the nine working days supplied for each period.", "<b>Campaigns Per Day</b>: <b>226 → 301 (+33.24%)</b>.", "<b>Leads Per Day</b>: <b>1,180 → 1,479 (+25.34%)</b>.", "<b>Pitches Per Day</b>: <b>607 → 775 (+27.71%)</b>.", "<b>Revenue Per Day</b>: <b>₹370,956 → ₹415,333 (+11.96%)</b>.", "<b>Head Count</b>: <b>107 → 124 (+15.89%)</b>.", "<b>Productivity (Revenue Per Boe)</b>: <b>₹31,202 → ₹30,145 (–3.39%)</b>."];
+const t1AnalysisUl = document.getElementById('t1-analysis');
+t1AnalysisPoints.forEach(p=>{ const li=document.createElement('li'); li.innerHTML=p; t1AnalysisUl.appendChild(li); });
+
+/* ---- Table 1 charts ---- */
+renderChart('chartFunnel', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:[2034, 10618, 5460]},
+  {name:'Dec 2 – Dec 13, 2026', color:GOLD, data:[2710, 13309, 6973]},
+], 'bar', ['Campaigns','Leads','Pitches'], {valFmt:v=>fmtNum(v)});
+
+renderChart('chartRates', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:[5.81088717272556, 11.300366300366301]},
+  {name:'Dec 2 – Dec 13, 2026', color:CORAL, data:[5.267112480276505, 10.053061809837946]},
+], 'bar', ['Conversion Rate','P to C'], {valFmt:v=>v.toFixed(1)+'%', axisFmt:v=>v.toFixed(0)+'%'});
+
+renderChart('chartRevProd', [
+  {name:'Revenue / Day (Index, Dec 3–Dec 13 2025=100)', color:TEAL, data:[100, 111.96309830467861]},
+  {name:'Productivity (Index, Dec 3–Dec 13 2025=100)', color:CORAL, data:[100, 96.61331869839202]},
+], 'line', ['Dec 3 – Dec 13, 2025','Dec 2 – Dec 13, 2026'], {valFmt:v=>v.toFixed(1), axisFmt:v=>v.toFixed(0)});
+
+renderChart('chartDaily', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:[226, 1179.7777777777778, 606.6666666666666]},
+  {name:'Dec 2 – Dec 13, 2026', color:TEAL, data:[301.1111111111111, 1478.7777777777778, 774.7777777777778]},
+], 'bar', ['Campaigns/Day','Leads/Day','Pitches/Day'], {valFmt:v=>fmtNum(v)});
+
+const t2 = [{"name": "Law + New Businesses", "rev25": 541000, "rev26": 533000, "leads25": 1731, "leads26": 1979, "camp25": 405, "camp26": 646, "pitch25": 878, "pitch26": 1231, "prod25": 33812.5, "prod26": 25380.95238095238, "aov25": 5303.921568627451, "aov26": 4716.814159292036, "units25": 102, "units26": 113, "conv25": 5.892547660311958, "conv26": 5.709954522486104, "lpc25": 4.274074074074074, "lpc26": 3.0634674922600618, "p2c25": 11.617312072892938, "p2c26": 9.179528838342813, "boe25": 16, "boe26": 21}, {"name": "Medical Cluster", "rev25": 353500, "rev26": 498000, "leads25": 2754, "leads26": 2830, "camp25": 253, "camp26": 407, "pitch25": 1003, "pitch26": 1141, "prod25": 23566.666666666668, "prod26": 22636.363636363636, "aov25": 4978.87323943662, "aov26": 4930.693069306931, "units25": 71, "units26": 101, "conv25": 2.578068264342774, "conv26": 3.568904593639576, "lpc25": 10.885375494071146, "lpc26": 6.953316953316953, "p2c25": 7.07876370887338, "p2c26": 8.851884312007012, "boe25": 15, "boe26": 22}, {"name": "Nagpur Cluster", "rev25": 447000, "rev26": 516000, "leads25": 647, "leads26": 2100, "camp25": 141, "camp26": 310, "pitch25": 315, "pitch26": 1030, "prod25": 24833.333333333332, "prod26": 30352.941176470587, "aov25": 6208.333333333333, "aov26": 5608.695652173913, "units25": 72, "units26": 92, "conv25": 11.128284389489954, "conv26": 4.380952380952381, "lpc25": 4.588652482269503, "lpc26": 6.774193548387097, "p2c25": 22.857142857142858, "p2c26": 8.932038834951456, "boe25": 18, "boe26": 17}, {"name": "North Cluster", "rev25": 364000, "rev26": 813000, "leads25": 1272, "leads26": 2557, "camp25": 152, "camp26": 339, "pitch25": 632, "pitch26": 1083, "prod25": 33090.90909090909, "prod26": 36954.545454545456, "aov25": 5600, "aov26": 5645.833333333333, "units25": 65, "units26": 144, "conv25": 5.1100628930817615, "conv26": 5.631599530700039, "lpc25": 8.368421052631579, "lpc26": 7.542772861356932, "p2c25": 10.28481012658228, "p2c26": 13.29639889196676, "boe25": 11, "boe26": 22}, {"name": "South Cluster", "rev25": 1130100, "rev26": 1378000, "leads25": 3192, "leads26": 3843, "camp25": 798, "camp26": 1008, "pitch25": 2041, "pitch26": 2488, "prod25": 34245.454545454544, "prod26": 32809.52380952381, "aov25": 5136.818181818182, "aov26": 5490.039840637451, "units25": 220, "units26": 251, "conv25": 6.8922305764411025, "conv26": 6.53135571168358, "lpc25": 4, "lpc26": 3.8125, "p2c25": 10.779029887310141, "p2c26": 10.088424437299036, "boe25": 33, "boe26": 42}, {"name": "WCC Cluster", "rev25": 503000, "rev26": 0, "leads25": 1022, "leads26": 0, "camp25": 285, "camp26": 0, "pitch25": 591, "pitch26": 0, "prod25": 35928.57142857143, "prod26": 0, "aov25": 5781.609195402299, "aov26": 0, "units25": 87, "units26": 0, "conv25": 8.512720156555773, "conv26": 0, "lpc25": 3.585964912280702, "lpc26": 0, "p2c25": 14.720812182741117, "p2c26": 0, "boe25": 14, "boe26": 0}];
+const t2Total = {"name": "Grand Total", "rev25": 3338600, "rev26": 3738000, "leads25": 10618, "leads26": 13309, "camp25": 2034, "camp26": 2710, "pitch25": 5460, "pitch26": 6973, "prod25": 31201.869158878504, "prod26": 30145.16129032258, "aov25": 5411.0210696920585, "aov26": 5332.382310984308, "units25": 617, "units26": 701, "conv25": 5.81088717272556, "conv26": 5.267112480276505, "lpc25": 5.220255653883973, "lpc26": 4.911070110701107, "p2c25": 11.300366300366301, "p2c26": 10.053061809837946, "boe25": 107, "boe26": 124};function rowHtmlVol(c){
+  return `<td class="label">${c.name}</td>
+    <td class="num">${fmtCur(c.rev25)}</td><td class="num">${fmtNum(c.leads25)}</td><td class="num">${fmtNum(c.camp25)}</td><td class="num">${fmtNum(c.pitch25)}</td><td class="num">${fmtNum(c.boe25)}</td><td class="num">${fmtCur(c.prod25.toFixed(2))}</td>
+    <td class="num">${fmtCur(c.rev26)}</td><td class="num">${fmtNum(c.leads26)}</td><td class="num">${fmtNum(c.camp26)}</td><td class="num">${fmtNum(c.pitch26)}</td><td class="num">${fmtNum(c.boe26)}</td><td class="num">${fmtCur(c.prod26.toFixed(2))}</td>`;
+}
+function rowHtmlRatioBoe(c){
+  return `<td class="label">${c.name}</td>
+    <td class="num">${fmtCur(c.aov25.toFixed(2))}</td><td class="num">${fmtNum(c.units25)}</td><td class="num">${c.conv25.toFixed(2)}%</td><td class="num">${c.lpc25.toFixed(2)}</td><td class="num">${c.p2c25.toFixed(2)}%</td>
+    <td class="num">${fmtCur(c.aov26.toFixed(2))}</td><td class="num">${fmtNum(c.units26)}</td><td class="num">${c.conv26.toFixed(2)}%</td><td class="num">${c.lpc26.toFixed(2)}</td><td class="num">${c.p2c26.toFixed(2)}%</td>`;
+}
+const t2BodyVol = document.getElementById('t2-body-vol');
+const t2BodyRatio = document.getElementById('t2-body-ratio');
+t2.forEach(c=>{ const tr=document.createElement('tr'); tr.innerHTML = rowHtmlVol(c); t2BodyVol.appendChild(tr); });
+{ const tr=document.createElement('tr'); tr.className='total'; tr.innerHTML = rowHtmlVol(t2Total); t2BodyVol.appendChild(tr); }
+t2.forEach(c=>{ const tr=document.createElement('tr'); tr.innerHTML = rowHtmlRatioBoe(c); t2BodyRatio.appendChild(tr); });
+{ const tr=document.createElement('tr'); tr.className='total'; tr.innerHTML = rowHtmlRatioBoe(t2Total); t2BodyRatio.appendChild(tr); }
+
+/* ---- Table 3: South Cluster sub-clusters ---- */
+
+
+const t3South = [{"name": "FightClub", "rev25": 350000, "rev26": 717000, "leads25": 1707, "leads26": 1823, "camp25": 333, "camp26": 534, "pitch25": 1110, "pitch26": 1229, "prod25": 25000, "prod26": 35850, "aov25": 5384.615384615385, "aov26": 5782.258064516129, "units25": 65, "units26": 124, "conv25": 3.8078500292911546, "conv26": 6.801974766867801, "lpc25": 5.126126126126126, "lpc26": 3.4138576779026217, "p2c25": 5.8558558558558556, "p2c26": 10.089503661513426, "boe25": 14, "boe26": 20}, {"name": "PackHouse", "rev25": 326100, "rev26": 661000, "leads25": 458, "leads26": 2020, "camp25": 79, "camp26": 474, "pitch25": 288, "pitch26": 1259, "prod25": 27175, "prod26": 30045.454545454544, "aov25": 5823.214285714285, "aov26": 5204.724409448819, "units25": 56, "units26": 127, "conv25": 12.22707423580786, "conv26": 6.287128712871287, "lpc25": 5.7974683544303796, "lpc26": 4.261603375527426, "p2c25": 19.444444444444446, "p2c26": 10.087370929308976, "boe25": 12, "boe26": 22}, {"name": "South Core", "rev25": 454000, "rev26": 0, "leads25": 1027, "leads26": 0, "camp25": 386, "camp26": 0, "pitch25": 643, "pitch26": 0, "prod25": 64857.142857142855, "prod26": 0, "aov25": 4585.858585858586, "aov26": 0, "units25": 99, "units26": 0, "conv25": 9.639727361246347, "conv26": 0, "lpc25": 2.660621761658031, "lpc26": 0, "p2c25": 15.396578538102643, "p2c26": 0, "boe25": 7, "boe26": 0}];
+const t3SouthTotal = {"name": "Grand Total", "rev25": 1130100, "rev26": 1378000, "leads25": 3192, "leads26": 3843, "camp25": 798, "camp26": 1008, "pitch25": 2041, "pitch26": 2488, "prod25": 34245.454545454544, "prod26": 32809.52380952381, "aov25": 5136.818181818182, "aov26": 5490.039840637451, "units25": 220, "units26": 251, "conv25": 6.8922305764411025, "conv26": 6.53135571168358, "lpc25": 4, "lpc26": 3.8125, "p2c25": 10.779029887310141, "p2c26": 10.088424437299036, "boe25": 33, "boe26": 42};
+const t3 = [...t3South];
+
+function t3RowHtmlVol(c){
+  return `<td class="label">${c.region}</td><td class="label">${c.name}</td>
+    <td class="num">${fmtCur(c.rev25)}</td><td class="num">${fmtNum(c.leads25)}</td><td class="num">${fmtNum(c.camp25)}</td><td class="num">${fmtNum(c.pitch25)}</td><td class="num">${fmtNum(c.boe25)}</td><td class="num">${fmtCur(c.prod25.toFixed(2))}</td>
+    <td class="num">${fmtCur(c.rev26)}</td><td class="num">${fmtNum(c.leads26)}</td><td class="num">${fmtNum(c.camp26)}</td><td class="num">${fmtNum(c.pitch26)}</td><td class="num">${fmtNum(c.boe26)}</td><td class="num">${fmtCur(c.prod26.toFixed(2))}</td>`;
+}
+function t3RowHtmlRatioBoe(c){
+  return `<td class="label">${c.region}</td><td class="label">${c.name}</td>
+    <td class="num">${fmtCur(c.aov25.toFixed(2))}</td><td class="num">${fmtNum(c.units25)}</td><td class="num">${c.conv25.toFixed(2)}%</td><td class="num">${c.lpc25.toFixed(2)}</td><td class="num">${c.p2c25.toFixed(2)}%</td>
+    <td class="num">${fmtCur(c.aov26.toFixed(2))}</td><td class="num">${fmtNum(c.units26)}</td><td class="num">${c.conv26.toFixed(2)}%</td><td class="num">${c.lpc26.toFixed(2)}</td><td class="num">${c.p2c26.toFixed(2)}%</td>`;
+}
+const t3BodyVol = document.getElementById('t3-body-vol');
+const t3BodyRatio = document.getElementById('t3-body-ratio');
+
+
+t3South.forEach(c=>{ const tr=document.createElement('tr'); tr.innerHTML = t3RowHtmlVol(c); t3BodyVol.appendChild(tr); });
+{ const tr=document.createElement('tr'); tr.className='total'; tr.innerHTML = t3RowHtmlVol(t3SouthTotal); t3BodyVol.appendChild(tr); }
+
+
+t3South.forEach(c=>{ const tr=document.createElement('tr'); tr.innerHTML = t3RowHtmlRatioBoe(c); t3BodyRatio.appendChild(tr); });
+{ const tr=document.createElement('tr'); tr.className='total'; tr.innerHTML = t3RowHtmlRatioBoe(t3SouthTotal); t3BodyRatio.appendChild(tr); }
+
+const t3AnalysisPoints = ["<b>Grand Total:</b> <b>Revenue</b>: <b>₹1,130,100 → ₹1,378,000 (+21.9%)</b>; <b>Units</b>: <b>220 → 251 (+14.1%)</b>; <b>Conversion</b>: <b>6.89% → 6.53% (–0.36 pp)</b>; <b>P to C</b>: <b>10.78% → 10.09% (–0.69 pp)</b>; <b>Productivity</b>: <b>₹34,245 → ₹32,810 (–4.2%)</b>.", "<b>FightClub:</b> <b>Revenue</b>: <b>₹350,000 → ₹717,000 (+104.9%)</b>; <b>Units</b>: <b>65 → 124 (+90.8%)</b>; <b>Conversion</b>: <b>3.81% → 6.80% (+2.99 pp)</b>; <b>P to C</b>: <b>5.86% → 10.09% (+4.23 pp)</b>; <b>Productivity</b>: <b>₹25,000 → ₹35,850 (+43.4%)</b>.", "<b>PackHouse:</b> <b>Revenue</b>: <b>₹326,100 → ₹661,000 (+102.7%)</b>; <b>Units</b>: <b>56 → 127 (+126.8%)</b>; <b>Conversion</b>: <b>12.23% → 6.29% (–5.94 pp)</b>; <b>P to C</b>: <b>19.44% → 10.09% (–9.36 pp)</b>; <b>Productivity</b>: <b>₹27,175 → ₹30,045 (+10.6%)</b>.", "<b>South Core:</b> <b>Revenue</b>: <b>₹454,000 → ₹0 (–100.0%)</b>; <b>Units</b>: <b>99 → 0 (–100.0%)</b>; <b>Conversion</b>: <b>9.64% → 0.00% (–9.64 pp)</b>; <b>P to C</b>: <b>15.40% → 0.00% (–15.40 pp)</b>; <b>Productivity</b>: <b>₹64,857 → ₹0 (–100.0%)</b>.", "South Core has no separate 2026 figures. The South total includes South Core in 2025 and reconciles to the South regional row in both periods."];
+document.getElementById('t3-analysis').innerHTML = t3AnalysisPoints.map(p=>`<li>${p}</li>`).join('');
+
+/* ---- Table 2 charts ---- */
+const clusterNames = t2.map(c=>c.name.replace(' Cluster','').replace('Law + New Businesses','Law + New Biz'));
+renderChart('chartClusterRevenue', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:t2.map(c=>c.rev25)},
+  {name:'Dec 2 – Dec 13, 2026', color:GOLD, data:t2.map(c=>c.rev26)},
+], 'bar', clusterNames, {valFmt:v=>'₹'+fmtNum(Math.round(v/1000))+'K', axisFmt:v=>'₹'+fmtNum(Math.round(v/100000))+'L'});
+
+renderChart('chartClusterLeads', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:t2.map(c=>c.leads25)},
+  {name:'Dec 2 – Dec 13, 2026', color:TEAL, data:t2.map(c=>c.leads26)},
+], 'bar', clusterNames, {valFmt:v=>fmtNum(v)});
+
+renderChart('chartClusterConv', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:t2.map(c=>c.conv25)},
+  {name:'Dec 2 – Dec 13, 2026', color:CORAL, data:t2.map(c=>c.conv26)},
+], 'line', clusterNames, {valFmt:v=>v.toFixed(1)+'%', axisFmt:v=>v.toFixed(0)+'%'});
+
+renderChart('chartClusterP2C', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:t2.map(c=>c.p2c25)},
+  {name:'Dec 2 – Dec 13, 2026', color:GOLD, data:t2.map(c=>c.p2c26)},
+], 'line', clusterNames, {valFmt:v=>v.toFixed(1)+'%', axisFmt:v=>v.toFixed(0)+'%'});
+
+/* ---- Region mini-cards + written analysis ---- */
+const clusterAnalysis = {"Law + New Businesses": ["<b>Revenue</b>: <b>₹541,000 → ₹533,000 (–1.5%)</b>; <b>Units</b>: <b>102 → 113 (+10.8%)</b>", "<b>Conversion</b>: <b>5.89% → 5.71% (–0.18 pp)</b>; <b>P to C</b>: <b>11.62% → 9.18% (–2.44 pp)</b>; <b>LPC</b>: <b>4.27 → 3.06 (–28.3%)</b>", "<b>Head Count</b>: <b>16 → 21 (+31.2%)</b>; <b>Productivity</b>: <b>₹33,812 → ₹25,381 (–24.9%)</b>. 2026 revenue share: <b>14.26%</b>."], "Medical Cluster": ["<b>Revenue</b>: <b>₹353,500 → ₹498,000 (+40.9%)</b>; <b>Units</b>: <b>71 → 101 (+42.3%)</b>", "<b>Conversion</b>: <b>2.58% → 3.57% (+0.99 pp)</b>; <b>P to C</b>: <b>7.08% → 8.85% (+1.77 pp)</b>; <b>LPC</b>: <b>10.89 → 6.95 (–36.1%)</b>", "<b>Head Count</b>: <b>15 → 22 (+46.7%)</b>; <b>Productivity</b>: <b>₹23,567 → ₹22,636 (–3.9%)</b>. 2026 revenue share: <b>13.32%</b>."], "Nagpur Cluster": ["<b>Revenue</b>: <b>₹447,000 → ₹516,000 (+15.4%)</b>; <b>Units</b>: <b>72 → 92 (+27.8%)</b>", "<b>Conversion</b>: <b>11.13% → 4.38% (–6.75 pp)</b>; <b>P to C</b>: <b>22.86% → 8.93% (–13.93 pp)</b>; <b>LPC</b>: <b>4.59 → 6.77 (+47.6%)</b>", "<b>Head Count</b>: <b>18 → 17 (–5.6%)</b>; <b>Productivity</b>: <b>₹24,833 → ₹30,353 (+22.2%)</b>. 2026 revenue share: <b>13.80%</b>."], "North Cluster": ["<b>Revenue</b>: <b>₹364,000 → ₹813,000 (+123.4%)</b>; <b>Units</b>: <b>65 → 144 (+121.5%)</b>", "<b>Conversion</b>: <b>5.11% → 5.63% (+0.52 pp)</b>; <b>P to C</b>: <b>10.28% → 13.30% (+3.01 pp)</b>; <b>LPC</b>: <b>8.37 → 7.54 (–9.9%)</b>", "<b>Head Count</b>: <b>11 → 22 (+100.0%)</b>; <b>Productivity</b>: <b>₹33,091 → ₹36,955 (+11.7%)</b>. 2026 revenue share: <b>21.75%</b>."], "South Cluster": ["<b>Revenue</b>: <b>₹1,130,100 → ₹1,378,000 (+21.9%)</b>; <b>Units</b>: <b>220 → 251 (+14.1%)</b>", "<b>Conversion</b>: <b>6.89% → 6.53% (–0.36 pp)</b>; <b>P to C</b>: <b>10.78% → 10.09% (–0.69 pp)</b>; <b>LPC</b>: <b>4.00 → 3.81 (–4.7%)</b>", "<b>Head Count</b>: <b>33 → 42 (+27.3%)</b>; <b>Productivity</b>: <b>₹34,245 → ₹32,810 (–4.2%)</b>. 2026 revenue share: <b>36.86%</b>."], "WCC Cluster": ["<b>Revenue</b>: <b>₹503,000 → ₹0 (–100.0%)</b>; <b>Units</b>: <b>87 → 0 (–100.0%)</b>", "<b>Conversion</b>: <b>8.51% → 0.00% (–8.51 pp)</b>; <b>P to C</b>: <b>14.72% → 0.00% (–14.72 pp)</b>; <b>LPC</b>: <b>3.59 → 0.00 (–100.0%)</b>", "<b>Head Count</b>: <b>14 → 0 (–100.0%)</b>; <b>Productivity</b>: <b>₹35,929 → ₹0 (–100.0%)</b>. 2026 revenue share: <b>0.00%</b>.", "WCC is shown separately in the 2025 table. There is no separate WCC activity in the 2026 regional reporting, where WCC is grouped under Nagpur. The displayed zero is not a like-for-like loss. Nagpur and WCC together were ₹950,000 in 2025 versus ₹516,000 in the combined 2026 row (down 45.7%)."]};
+
+const clusterBlocks = document.getElementById('cluster-blocks');
+t2.forEach(c=>{
+  const revDelta = pctDelta(c.rev25, c.rev26);
+  const block = document.createElement('div');
+  block.className = 'cluster-block';
+  block.innerHTML = `
+    <div class="cluster-head">
+      <h3>${c.name}</h3>
+      <div class="rev-badge">${fmtCur(c.rev25)} → ${fmtCur(c.rev26)} &nbsp;${revDelta>=0?'▲':'▼'} ${Math.abs(revDelta).toFixed(1)}%</div>
+    </div>
+    <div class="cluster-body">
+      <div class="mini-metric-grid">
+        <div class="mini-metric"><div class="lbl">Leads</div><div class="pair"><span class="a">${fmtNum(c.leads25)}</span><span class="arrow">→</span><span class="b">${fmtNum(c.leads26)}</span></div></div>
+        <div class="mini-metric"><div class="lbl">Campaigns</div><div class="pair"><span class="a">${fmtNum(c.camp25)}</span><span class="arrow">→</span><span class="b">${fmtNum(c.camp26)}</span></div></div>
+        <div class="mini-metric"><div class="lbl">Pitches</div><div class="pair"><span class="a">${fmtNum(c.pitch25)}</span><span class="arrow">→</span><span class="b">${fmtNum(c.pitch26)}</span></div></div>
+        <div class="mini-metric"><div class="lbl">Units</div><div class="pair"><span class="a">${fmtNum(c.units25)}</span><span class="arrow">→</span><span class="b">${fmtNum(c.units26)}</span></div></div>
+        <div class="mini-metric"><div class="lbl">AOV</div><div class="pair"><span class="a">${fmtCur(c.aov25.toFixed(2))}</span><span class="arrow">→</span><span class="b">${fmtCur(c.aov26.toFixed(2))}</span></div></div>
+        <div class="mini-metric"><div class="lbl">Conversion Rate</div><div class="pair"><span class="a">${c.conv25.toFixed(2)}%</span><span class="arrow">→</span><span class="b">${c.conv26.toFixed(2)}%</span></div></div>
+        <div class="mini-metric"><div class="lbl">P to C</div><div class="pair"><span class="a">${c.p2c25.toFixed(2)}%</span><span class="arrow">→</span><span class="b">${c.p2c26.toFixed(2)}%</span></div></div>
+        <div class="mini-metric"><div class="lbl">LPC</div><div class="pair"><span class="a">${c.lpc25.toFixed(2)}</span><span class="arrow">→</span><span class="b">${c.lpc26.toFixed(2)}</span></div></div>
+        <div class="mini-metric"><div class="lbl">BOE</div><div class="pair"><span class="a">${fmtNum(c.boe25)}</span><span class="arrow">→</span><span class="b">${fmtNum(c.boe26)}</span></div></div>
+      </div>
+      <div class="cluster-analysis">
+        <ul>${clusterAnalysis[c.name].map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  clusterBlocks.appendChild(block);
+});
+const TOP_25 = [["Chandigarh University", 29, 159000], ["Eimr Business School", 22, 114100], ["Christ University Bangalore", 17, 102000], ["Tkm College Of Engineering", 20, 100000], ["Vivekanand Education Society", 14, 93000], ["Pp Savani University", 18, 89000], ["Srm University", 15, 85000], ["Usha Mittal Institute Of Technology", 11, 76000], ["Sathyabama Institute Of Science And Technology Chennai", 14, 73000], ["Symbiosis Junior College Pune", 11, 66000], ["Dr Dy Patil University", 10, 60000], ["Srm Ramapuram", 12, 60000], ["Marian Engineering College", 12, 59000], ["Trr Institute Of Medical Sciences", 11, 55000], ["Soa National Institute Of Law Siksha ‘O’ Anusandhan University Bhubaneswar", 8, 44000]];
+const TOP_26 = [["Kristu Jayanti University", 24, 136000], ["Parul university", 20, 106000], ["Christ University Bannerghatta", 11, 77000], ["St Ann’S College For Women Hyderabad", 14, 76000], ["Maharani Lakshmi Ammani Autonomous College", 12, 66000], ["Rmk Engineering College", 8, 61000], ["Alliance University", 11, 56000], ["Dr Dy Patil College Of Ayurveda And Research Centre Navi Mumbai", 10, 54000], ["St Ann&#x27;s College For Women", 10, 54000], ["Sies College Of Arts Science And Commerce Mumbai", 9, 51000], ["Government Law College", 10, 50000], ["Sir Jj College Of Architecture", 10, 50000], ["Chitkara University", 9, 49000], ["Graphic Era Hill University Dehradun", 9, 45000], ["Ravenshaw University", 8, 45000]];
+const GAINERS = [["Chitkara University", 16000, 49000, 33000], ["Srm University Ap Campus", 10000, 39000, 29000], ["Srm University Ktr Campus", 6000, 33000, 27000], ["Sir Jj College Of Architecture", 25000, 50000, 25000], ["St Xavier&#x27;s College Mumbai", 7000, 29000, 22000], ["Sister Nivedita University", 13000, 34000, 21000], ["Alva&#x27;s College Of Naturopathy And Yogic Science", 5000, 25000, 20000], ["Mithibai College Of Arts Mumbai", 6000, 24000, 18000], ["St Xavier&#x27;s College", 7000, 24000, 17000], ["Sasi Creative School Of Architecture", 4000, 18000, 14000], ["Shri Shankarlal Sundarbai Shasun Jain College For Women", 6000, 19000, 13000], ["Marian College", 5000, 15000, 10000], ["Modern College Of Arts Science And Commerce Pune", 5000, 10000, 5000], ["Jd College Of Engineering And Management", 5000, 10000, 5000], ["Christ University", 12000, 17000, 5000]];
+const DECLINERS = [["Chandigarh University", 159000, 22000, -137000], ["Srm University", 85000, 10000, -75000], ["Sathyabama Institute Of Science And Technology Chennai", 73000, 5000, -68000], ["Dr Dy Patil University", 60000, 12000, -48000], ["Sastra Deemed University Thanjavur", 39000, 10000, -29000], ["Mit Art Design And Technology University", 18000, 5000, -13000], ["Deccan Education Society&#x27;s Fergusson College", 20000, 11000, -9000], ["Pes University Bengaluru", 18000, 11000, -7000], ["Vishwakarma University", 11000, 5000, -6000], ["Rajadhani Institute Of Engineering And Technology", 10000, 5000, -5000], ["Anant National University", 7000, 6000, -1000], ["Svims Sri Padmavathi Medical College For Women", 5000, 4000, -1000]];
+const NEW_ENTRANTS = [["Kristu Jayanti University", 24, 136000], ["Parul university", 20, 106000], ["Christ University Bannerghatta", 11, 77000], ["St Ann’S College For Women Hyderabad", 14, 76000], ["Maharani Lakshmi Ammani Autonomous College", 12, 66000], ["Rmk Engineering College", 8, 61000], ["Alliance University", 11, 56000], ["Dr Dy Patil College Of Ayurveda And Research Centre Navi Mumbai", 10, 54000], ["St Ann&#x27;s College For Women", 10, 54000], ["Sies College Of Arts Science And Commerce Mumbai", 9, 51000], ["Government Law College", 10, 50000], ["Graphic Era Hill University Dehradun", 9, 45000], ["Ravenshaw University", 8, 45000], ["Desh Bhagat Dental College And Hospital", 8, 40000], ["Lovely Professional University", 6, 40000]];
+const DROPPED = [["Eimr Business School", 22, 114100], ["Christ University Bangalore", 17, 102000], ["Tkm College Of Engineering", 20, 100000], ["Vivekanand Education Society", 14, 93000], ["Pp Savani University", 18, 89000], ["Usha Mittal Institute Of Technology", 11, 76000], ["Symbiosis Junior College Pune", 11, 66000], ["Srm Ramapuram", 12, 60000], ["Marian Engineering College", 12, 59000], ["Trr Institute Of Medical Sciences", 11, 55000], ["Soa National Institute Of Law Siksha ‘O’ Anusandhan University Bhubaneswar", 8, 44000], ["Jai Hind College", 7, 43000], ["NMCCE", 6, 42000], ["Kamineni Institute Of Medical Sciences Narketpally", 8, 40000], ["National University Of Advanced Legal Studies Kochi", 8, 40000]];
+/* ---- Market charts (overall) ---- */
+renderChart('chartMarketComposition', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:[683000, 0, 2655600]},
+  {name:'Dec 2 – Dec 13, 2026', color:GOLD, data:[564000, 3174000, 0]},
+], 'bar', ['Repeat Colleges','New in Dec 2 – Dec 13, 2026','Dropped from Dec 3 – Dec 13, 2025'], {valFmt:v=>v>0?'₹'+fmtNum(Math.round(v/1000))+'K':'', axisFmt:v=>'₹'+fmtNum(Math.round(v/100000))+'L'});
+
+renderChart('chartMarketCount', [
+  {name:'Dec 3 – Dec 13, 2025', color:NAVY, data:[197]},
+  {name:'Dec 2 – Dec 13, 2026', color:TEAL, data:[254]},
+], 'bar', ['Active Colleges'], {valFmt:v=>fmtNum(v)});
+
+/* ---- Market tables ---- */
+function marketRowSimple(row){
+  const [name, units, rev] = row;
+  return `<tr><td class="label">${name}</td><td class="num">${fmtNum(units)}</td><td class="num">${fmtCur(rev)}</td></tr>`;
+}
+function marketRowDelta(row){
+  const [name, a, b, delta] = row;
+  const dir = delta>=0?'up':'down';
+  return `<tr><td class="label">${name}</td><td class="num">${fmtCur(a)}</td><td class="num">${fmtCur(b)}</td><td class="num"><span class="delta-pill ${dir}">${delta>=0?'▲':'▼'} ${fmtCur(Math.abs(delta))}</span></td></tr>`;
+}
+document.getElementById('market-top-june').innerHTML = TOP_25.map(marketRowSimple).join('');
+document.getElementById('market-top-july').innerHTML = TOP_26.map(marketRowSimple).join('');
+document.getElementById('market-gainers').innerHTML = GAINERS.map(marketRowDelta).join('');
+document.getElementById('market-decliners').innerHTML = DECLINERS.map(marketRowDelta).join('');
+document.getElementById('market-new').innerHTML = NEW_ENTRANTS.map(marketRowSimple).join('');
+document.getElementById('market-dropped').innerHTML = DROPPED.map(marketRowSimple).join('');
+
+const marketAnalysisPoints = ["<b>Active markets:</b> <b>197 → 254 (+28.9%)</b>.", "<b>Repeat colleges:</b> 34 exact names. Revenue <b>₹683,000 → ₹564,000 (–17.4%)</b>.", "<b>New and dropped:</b> 220 names contributed <b>₹3,174,000</b> in 2026, or 84.91%. 163 prior names with <b>₹2,655,600</b> did not repeat.", "<b>Reconciliation:</b> Both market tabs match their corresponding summary totals for units and revenue. College names are matched as supplied without merging variants."];
+document.getElementById('market-analysis').innerHTML = marketAnalysisPoints.map(p=>`<li>${p}</li>`).join('');
+
+const CLUSTER_MARKET = {"Law + New Businesses": {"p25": [["Dr Dy Patil University", 10, 60000], ["Soa National Institute Of Law Siksha ‘O’ Anusandhan University Bhubaneswar", 8, 44000], ["Symbiosis Law School Noida", 6, 36000], ["Pes Modern Law College Pune", 7, 35000], ["Sndt Law School", 5, 29000], ["Christ Academy Institute Of Law", 4, 28000], ["Maharashtra National Law Univeristy Mumbai", 5, 25000], ["Sir Jj College Of Architecture", 5, 25000]], "p25Count": 37, "p26": [["Alliance University", 10, 50000], ["Maharashtra National Law University Nagpur", 8, 40000], ["St Rocks College Of Law", 9, 36000], ["Indian Institute Of Legal Studies Darjeeling", 7, 35000], ["Parul university", 7, 33000], ["Hvps College Of Law", 7, 28000], ["Punjabi University", 6, 24000], ["Nit Hamirpur", 4, 20000]], "p26Count": 46}, "Medical Cluster": {"p25": [["Trr Institute Of Medical Sciences", 11, 55000], ["Kamineni Institute Of Medical Sciences Narketpally", 8, 40000], ["Christian Medical College &amp; Hospital", 6, 30000], ["Sgt Dental College", 6, 30000], ["Dayanand Medical College And Hospital", 4, 20000], ["Asan Memorial Dental College", 3, 15000], ["Bharati Vidyapeeth Medical College", 3, 15000], ["Dr Ulhas Patil Medical College And Hospital", 3, 15000]], "p25Count": 30, "p26": [["Desh Bhagat Dental College And Hospital", 8, 40000], ["Dr Dy Patil College Of Ayurveda And Research Centre Navi Mumbai", 6, 30000], ["Aditya College Of Pharmacy", 4, 26000], ["Alva&#x27;s College Of Naturopathy And Yogic Science", 5, 25000], ["Aurora University", 5, 25000], ["Smbt Institute Of Medical Sciences And Research Centre", 5, 24000], ["University Of Petroleum And Energy Studies", 4, 24000], ["Gandhi Naturopathic Medical College", 5, 20000]], "p26Count": 48}, "Nagpur Cluster": {"p25": [["Usha Mittal Institute Of Technology", 11, 76000], ["NMCCE", 6, 42000], ["Gujarat University", 6, 36000], ["Kj Somaiya College Of Arts And Commerce", 4, 28000], ["Bharati Vidyapeeth Deemed To Be University", 3, 26000], ["Don Bosco Institute Of Technology", 4, 24000], ["Ahmedabad University", 3, 23000], ["Loyola College Chennai", 4, 23000]], "p25Count": 31, "p26": [["Sies College Of Arts Science And Commerce Mumbai", 8, 48000], ["St Ann’S College For Women Hyderabad", 8, 45000], ["St Ann&#x27;s College For Women", 7, 40000], ["St Francis College For Women", 5, 34000], ["Dg Ruparel College", 6, 30000], ["Ravenshaw University", 5, 30000], ["Badruka College Of Commerce &amp; Arts", 5, 29000], ["St Xavier&#x27;s College Mumbai", 5, 29000]], "p26Count": 30}, "North Cluster": {"p25": [["Christ University Bangalore", 17, 102000], ["Chandigarh University", 16, 86000], ["St Edmunds College Shillong", 7, 36000], ["St Edmund’s College", 3, 19000], ["Maharaja Agrasen Institute Of Management Studies", 3, 18000], ["Chitkara University", 3, 16000], ["Shoolini University Solan Himachal Pradesh", 3, 15000], ["Sister Nivedita University", 2, 13000]], "p25Count": 17, "p26": [["Christ University Bannerghatta", 11, 77000], ["Parul University", 11, 61000], ["Sir Jj College Of Architecture", 10, 50000], ["Chitkara University", 9, 49000], ["Graphic Era Hill University Dehradun", 9, 45000], ["Lovely Professional University", 5, 34000], ["Nmims Mumbai", 6, 34000], ["Graphic Era Deemed To Be University", 6, 30000]], "p26Count": 44}, "South Cluster": {"p25": [["Eimr Business School", 22, 114100], ["Tkm College Of Engineering", 20, 100000], ["Srm University", 15, 85000], ["Sathyabama Institute Of Science And Technology Chennai", 14, 73000], ["Srm Ramapuram", 12, 60000], ["Marian Engineering College", 12, 59000], ["National University Of Advanced Legal Studies Kochi", 8, 40000], ["Sastra Deemed University Thanjavur", 9, 39000]], "p25Count": 70, "p26": [["Kristu Jayanti University", 22, 127000], ["Maharani Lakshmi Ammani Autonomous College", 12, 66000], ["Rmk Engineering College", 8, 61000], ["Government Law College", 10, 50000], ["Sri Krishna Institute Of Engineering And Technology Coimbatore", 5, 40000], ["Dot School Of Design", 6, 39000], ["Srm University Ap Campus", 7, 39000], ["Kmct Medical College", 7, 35000]], "p26Count": 103}, "WCC Cluster": {"p25": [["Vivekanand Education Society", 14, 93000], ["Pp Savani University", 18, 89000], ["Chandigarh University", 12, 68000], ["Symbiosis Junior College Pune", 11, 66000], ["Jai Hind College", 7, 43000], ["Navrachana University", 5, 25000], ["Mit Art Design And Technology University", 3, 18000], ["Kiit International School", 2, 12000]], "p25Count": 22, "p26": [], "p26Count": 0}};
+const mcSelect = document.getElementById('mcSelect');
+const mcClusterLabels = {
+  'Law + New Businesses':'Law + New Businesses',
+  'Medical Cluster':'Medical Cluster',
+  'Nagpur Cluster':'Nagpur Cluster',
+  'North Cluster':'North Cluster',
+  'South Cluster':'South Cluster',
+  'WCC Cluster':'WCC Cluster',
+};
+Object.keys(CLUSTER_MARKET).forEach(key=>{
+  const opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = mcClusterLabels[key] || key;
+  mcSelect.appendChild(opt);
+});
+
+function renderMarketCluster(){
+  const key = mcSelect.value;
+  const d = CLUSTER_MARKET[key];
+  document.getElementById('mcJuneTitle').textContent = 'Top Colleges - Dec 3 – Dec 13, 2025 (' + (mcClusterLabels[key]||key) + ')';
+  document.getElementById('mcJulyTitle').textContent = 'Top Colleges - Dec 2 – Dec 13, 2026 (' + (mcClusterLabels[key]||key) + ')';
+  document.getElementById('mc-june-body').innerHTML = d.p25.map(marketRowSimple).join('');
+  document.getElementById('mc-july-body').innerHTML = d.p26.map(marketRowSimple).join('');
+  const juneRevSum = d.p25.reduce((s,r)=>s+r[2],0);
+  const julyRevSum = d.p26.reduce((s,r)=>s+r[2],0);
+  const summary = document.getElementById('mcSummary');
+  summary.innerHTML = `
+    <div class="card"><div class="k">Active Colleges</div><div class="v">${d.p25Count} → ${d.p26Count}</div></div>
+    <div class="card"><div class="k">Top‑8 Revenue - Dec 3 – Dec 13, 2025</div><div class="v">${fmtCur(juneRevSum)}</div></div>
+    <div class="card"><div class="k">Top‑8 Revenue - Dec 2 – Dec 13, 2026</div><div class="v">${fmtCur(julyRevSum)}</div></div>
+  `;
+}
+mcSelect.addEventListener('change', renderMarketCluster);
+renderMarketCluster();
+
+const DAILY_OVERALL = {"p25": [[125, 4, 0, 0, 59], [1043, 220, 56, 299000, 568], [1084, 209, 65, 344400, 546], [1117, 194, 83, 459700, 510], [219, 0, 0, 0, 100], [1323, 218, 68, 372000, 640], [1249, 240, 75, 395000, 709], [976, 217, 77, 427000, 522], [1334, 251, 66, 358500, 727], [1184, 250, 56, 305000, 606], [964, 233, 71, 378000, 473]], "p26": [[66, 0, 0, 0, 48], [1193, 313, 53, 279000, 695], [1491, 342, 75, 390500, 916], [1318, 254, 81, 424500, 681], [175, 0, 0, 0, 84], [1325, 331, 78, 410000, 768], [1395, 353, 82, 451000, 754], [1567, 336, 72, 376000, 795], [1737, 288, 102, 543000, 873], [1615, 305, 67, 374000, 741], [1287, 186, 91, 490000, 542], [140, 1, 0, 0, 48]]};
+const DAILY_REGION = {"Law + New Businesses": {"p25": [[21, 0, 0, 0, 8], [202, 41, 11, 62000, 125], [199, 35, 14, 75000, 101], [168, 42, 20, 102000, 104], [31, 0, 0, 0, 19], [119, 30, 18, 89000, 63], [192, 49, 12, 67000, 94], [129, 31, 6, 38000, 63], [173, 61, 3, 16000, 69], [255, 64, 5, 28000, 128], [242, 52, 13, 64000, 104]], "p26": [[18, 0, 0, 0, 16], [288, 64, 12, 58000, 176], [122, 64, 16, 78500, 79], [157, 75, 8, 37500, 88], [10, 0, 0, 0, 6], [318, 90, 18, 80000, 205], [242, 81, 16, 77000, 158], [132, 69, 12, 54000, 89], [259, 73, 11, 52000, 166], [181, 71, 6, 30000, 120], [238, 58, 14, 66000, 120], [14, 1, 0, 0, 5]]}, "Medical Cluster": {"p25": [[37, 0, 0, 0, 13], [178, 24, 8, 38000, 80], [236, 28, 5, 25000, 63], [352, 24, 9, 44000, 100], [71, 0, 0, 0, 27], [396, 18, 5, 25000, 116], [351, 43, 7, 35000, 147], [156, 26, 12, 60000, 76], [390, 34, 11, 55500, 172], [345, 30, 8, 40000, 125], [242, 26, 6, 31000, 84]], "p26": [[8, 0, 0, 0, 4], [153, 41, 4, 20000, 79], [355, 51, 14, 63000, 160], [261, 32, 10, 45000, 84], [39, 0, 0, 0, 8], [270, 50, 9, 48000, 106], [245, 66, 6, 30000, 98], [419, 57, 14, 72000, 192], [488, 43, 11, 57000, 202], [200, 39, 14, 66000, 91], [368, 28, 19, 97000, 113], [24, 0, 0, 0, 4]]}, "Nagpur Cluster": {"p25": [[3, 0, 0, 0, 2], [89, 11, 7, 40000, 36], [78, 22, 7, 46000, 37], [125, 17, 9, 61000, 59], [59, 0, 0, 0, 31], [22, 8, 7, 45000, 12], [12, 13, 9, 54000, 5], [77, 22, 7, 46000, 38], [95, 15, 7, 46000, 52], [43, 18, 8, 51000, 16], [44, 15, 11, 58000, 27]], "p26": [[8, 0, 0, 0, 6], [196, 60, 2, 11000, 114], [272, 47, 10, 56000, 153], [90, 9, 8, 47000, 32], [36, 0, 0, 0, 15], [231, 42, 5, 28000, 140], [261, 44, 13, 78000, 132], [339, 36, 11, 64000, 165], [269, 22, 21, 116000, 126], [210, 28, 8, 44000, 74], [138, 22, 14, 72000, 59], [50, 0, 0, 0, 16]]}, "North Cluster": {"p25": [[43, 4, 0, 0, 21], [172, 22, 4, 21000, 89], [84, 21, 7, 39000, 49], [83, 13, 6, 39000, 32], [35, 0, 0, 0, 11], [296, 21, 10, 56000, 138], [99, 10, 8, 44000, 53], [131, 12, 8, 47000, 55], [163, 14, 8, 40000, 100], [79, 19, 6, 34000, 32], [87, 16, 8, 44000, 52]], "p26": [[7, 0, 0, 0, 4], [261, 36, 13, 75000, 110], [236, 42, 15, 80000, 134], [381, 38, 18, 96000, 172], [44, 0, 0, 0, 20], [145, 30, 13, 72000, 73], [213, 37, 15, 88000, 81], [196, 62, 12, 62000, 91], [314, 43, 20, 115000, 142], [538, 44, 24, 145000, 188], [212, 7, 14, 80000, 64], [10, 0, 0, 0, 1]]}, "South Cluster": {"p25": [[17, 0, 0, 0, 14], [227, 91, 18, 97000, 140], [406, 81, 21, 100400, 263], [283, 75, 29, 157700, 180], [16, 0, 0, 0, 10], [389, 102, 18, 101000, 258], [515, 92, 28, 132000, 347], [337, 92, 37, 195000, 191], [365, 96, 24, 118000, 224], [359, 80, 20, 98000, 237], [278, 91, 25, 131000, 177]], "p26": [[25, 0, 0, 0, 18], [295, 112, 22, 115000, 216], [506, 138, 20, 113000, 390], [429, 100, 37, 199000, 305], [46, 0, 0, 0, 35], [361, 119, 33, 182000, 244], [434, 125, 32, 178000, 285], [481, 112, 23, 124000, 258], [407, 107, 39, 203000, 237], [486, 123, 15, 89000, 268], [331, 71, 30, 175000, 186], [42, 0, 0, 0, 22]]}, "WCC Cluster": {"p25": [[4, 0, 0, 0, 1], [175, 31, 8, 41000, 98], [81, 22, 11, 59000, 33], [106, 23, 10, 56000, 35], [7, 0, 0, 0, 2], [101, 39, 10, 56000, 53], [80, 33, 11, 63000, 63], [146, 34, 7, 41000, 99], [148, 31, 13, 83000, 110], [103, 39, 9, 54000, 68], [71, 33, 8, 50000, 29]], "p26": [null, null, null, null, null, null, null, null, null, null, null, null]}};
+const DAY_LABELS = ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7", "Day 8", "Day 9", "Day 10", "Day 11", "Day 12"];
+const METRIC_META = {
+  0: {label:'Leads', fmt:v=>fmtNum(v), axisFmt:v=>fmtNum(Math.round(v))},
+  1: {label:'Campaigns', fmt:v=>fmtNum(v), axisFmt:v=>fmtNum(Math.round(v))},
+  2: {label:'Sales (Units)', fmt:v=>fmtNum(v), axisFmt:v=>fmtNum(Math.round(v))},
+  3: {label:'Revenue', fmt:v=>fmtCur(v), axisFmt:v=>'₹'+fmtNum(Math.round(v/1000))+'K'},
+  4: {label:'Pitches', fmt:v=>fmtNum(v), axisFmt:v=>fmtNum(Math.round(v))},
+};
+const trendScopeLabels = {
+  'ALL':'Company (All)',
+  'Law + New Businesses':'Law + New Businesses',
+  'Medical Cluster':'Medical Cluster',
+  'Nagpur Cluster':'Nagpur Cluster',
+  'North Cluster':'North Cluster',
+  'South Cluster':'South Cluster',
+  'WCC Cluster':'WCC Cluster',
+};
+const trendScope = document.getElementById('trendScope');
+Object.keys(trendScopeLabels).forEach(key=>{
+  const opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = trendScopeLabels[key];
+  trendScope.appendChild(opt);
+});
+
+function getScopeData(scope){
+  if(scope==='ALL') return DAILY_OVERALL;
+  if(DAILY_REGION[scope]) return DAILY_REGION[scope];
+  return DAILY_OVERALL;
+}
+
+function renderTrend(){
+  const metricIdx=+document.getElementById('trendMetric').value;
+  const scope=trendScope.value, meta=METRIC_META[metricIdx], data=getScopeData(scope);
+  const a=data.p25.map(r=>r ? r[metricIdx] : null), observedB=data.p26.map(r=>r ? r[metricIdx] : null), b=observedB.slice();
+  const incomplete=scope==='WCC Cluster';
+  document.getElementById('trendChartTitle').textContent=`${meta.label} - ${trendScopeLabels[scope]}`;
+  document.getElementById('trendChartCap').textContent='Day 1 = Dec 3, 2025 / Dec 2, 2026. The windows contain 11 and 12 calendar days respectively, with 9 reported working days each. No separate WCC daily rows in 2026.';
+  renderChart('chartTrend',[{name:'Dec 3 - Dec 13, 2025',color:NAVY,data:a},{name:'Dec 2 - Dec 13, 2026',color:GOLD,data:b}],'dense',DAY_LABELS,{valFmt:meta.fmt,axisFmt:meta.axisFmt});
+  const sum=z=>z.reduce((s,v)=>s+(v===null?0:v),0), best=z=>{const f=z.filter(v=>v!==null); if(!f.length) return 'no supplied rows'; const m=Math.max(...f); return meta.fmt(m)+' (Day '+(z.indexOf(m)+1)+')';};
+  document.getElementById('trendSummary').innerHTML=`
+    <div class="card"><div class="k">Dec 3 - Dec 13, 2025 Total</div><div class="v">${meta.fmt(sum(a))}</div></div>
+    <div class="card"><div class="k">Dec 2 - Dec 13, 2026 ${incomplete?'Observed Total':'Total'}</div><div class="v">${observedB.some(v=>v!==null)?meta.fmt(sum(observedB)):'No separate rows'}</div></div>
+    <div class="card"><div class="k">Best Single Day${incomplete?' (complete dates)':''}</div><div class="v" style="font-size:15px;">Dec 2025 ${best(a)} · Dec 2026 ${best(b)}</div></div>`;
+}
+document.getElementById('trendMetric').addEventListener('change', renderTrend);
+trendScope.addEventListener('change', renderTrend);
+renderTrend();
+
+
+</script>
+</body>
+</html>
